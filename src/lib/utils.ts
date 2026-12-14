@@ -16,7 +16,7 @@ const compact = new Intl.NumberFormat('en-US', {
 const pct = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 0 })
 
 export const formatMoney = (n: number) => money0.format(n)
-export const formatCompactMoney = (n: number) => compact.format(n)
+export const formatCompactMoney = (n: number) => (Math.abs(n) < 1000 ? money0.format(n) : compact.format(n))
 export const formatPct = (n: number) => pct.format(n)
 export const formatDate = (iso: string) => format(parseISO(iso), 'MMM d, yyyy')
 export const formatShortDate = (iso: string) => format(parseISO(iso), 'MMM d')

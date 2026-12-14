@@ -351,23 +351,21 @@ export default function Dashboard() {
           ) : (
             <div className="flex flex-col items-center gap-2 px-5 pb-5 sm:flex-row xl:flex-col 2xl:flex-row">
               <div className="size-[150px] shrink-0">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={m.carriers}
-                      dataKey="premium"
-                      nameKey="name"
-                      innerRadius={46}
-                      outerRadius={70}
-                      paddingAngle={2}
-                    >
-                      {m.carriers.map((c) => (
-                        <Cell key={c.id} fill={c.color} stroke="none" />
-                      ))}
-                    </Pie>
-                    <Tooltip content={<ChartTooltip format={formatMoney} />} />
-                  </PieChart>
-                </ResponsiveContainer>
+                <PieChart width={150} height={150}>
+                  <Pie
+                    data={m.carriers}
+                    dataKey="premium"
+                    nameKey="name"
+                    innerRadius={46}
+                    outerRadius={70}
+                    paddingAngle={2}
+                  >
+                    {m.carriers.map((c) => (
+                      <Cell key={c.id} fill={c.color} stroke="none" />
+                    ))}
+                  </Pie>
+                  <Tooltip content={<ChartTooltip format={formatMoney} />} />
+                </PieChart>
               </div>
               <ul className="w-full min-w-0 space-y-2">
                 {m.carriers.map((c) => (
@@ -385,7 +383,7 @@ export default function Dashboard() {
           )}
           <div className="border-t border-line-2 px-5 py-4">
             <p className="mb-2 text-[12px] font-medium text-muted">By line of business</p>
-            <div className="h-[110px]">
+            <div style={{ height: Math.max(80, m.lines.length * 30) }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={m.lines.map((l) => ({ ...l, name: LINE_LABEL[l.line] }))}
@@ -397,6 +395,7 @@ export default function Dashboard() {
                     type="category"
                     dataKey="name"
                     width={84}
+                    interval={0}
                     tickLine={false}
                     axisLine={false}
                     tick={{ fontSize: 12, fill: '#3A3F55' }}

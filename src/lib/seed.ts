@@ -184,23 +184,76 @@ const LAST = [
   'Duarte',
   'Kowalski',
 ]
-const BUSINESSES = [
-  'Harbor Freight Logistics',
-  'Maple & Main Bakery',
-  'Summit Dental Group',
-  'Riverbend Auto Repair',
-  'Copperline Electric',
-  'Lakeside Yoga Studio',
-  'Pine Ridge Builders',
-  'Brightside Daycare',
-  'Ironwood Brewing Co.',
-  'Northgate Pharmacy',
-  'Bluewater Marine',
-  'Oak & Ember Restaurant',
-  'Silverline Courier',
-  'Granite Peak Roofing',
-  'Fernwood Vet Clinic',
-  'Cobalt IT Services',
+// Business names are built from two short lists, so no company repeats across the demo.
+const BIZ_PREFIX = [
+  'Harbor',
+  'Maple & Main',
+  'Summit',
+  'Riverbend',
+  'Copperline',
+  'Lakeside',
+  'Pine Ridge',
+  'Brightside',
+  'Ironwood',
+  'Northgate',
+  'Bluewater',
+  'Oak & Ember',
+  'Silverline',
+  'Granite Peak',
+  'Fernwood',
+  'Cobalt',
+  'Casco Bay',
+  'Lighthouse',
+  'Old Port',
+  'Fore River',
+  'Back Cove',
+  'Seaside',
+  'Kettle Cove',
+  'Birchwood',
+  'Stonewall',
+  'Driftwood',
+  'Tidewater',
+  'Evergreen',
+  'Highland',
+  'Westwind',
+  'Sandpiper',
+  'Red Barn',
+  'Black Bear',
+  'Cedar Point',
+  'Moose Hill',
+  'Saltwater',
+  'Larkspur',
+  'Two Lights',
+  'Bayview',
+  'Wildflower',
+  'Ledgewood',
+]
+const BIZ_KIND = [
+  'Logistics',
+  'Bakery',
+  'Dental Group',
+  'Auto Repair',
+  'Electric',
+  'Yoga Studio',
+  'Builders',
+  'Daycare',
+  'Brewing Co.',
+  'Pharmacy',
+  'Marine',
+  'Restaurant',
+  'Courier',
+  'Roofing',
+  'Vet Clinic',
+  'IT Services',
+  'Landscaping',
+  'Plumbing',
+  'Coffee Roasters',
+  'Fitness',
+  'Florist',
+  'Print Shop',
+  'Cleaning Co.',
+  'Physical Therapy',
+  'Bookkeeping',
 ]
 const CITIES = [
   'Portland, ME',
@@ -265,13 +318,28 @@ export function seedDb(now: Date = new Date()): Db {
   const policies: Policy[] = []
   let policySeq = 41200
   let nameSeq = 0
+  const usedPeople = new Set<string>()
   const personName = () => {
-    nameSeq += 1
-    return `${FIRST[(nameSeq * 7) % FIRST.length]} ${LAST[(nameSeq * 11) % LAST.length]}`
+    for (;;) {
+      nameSeq += 1
+      const name = `${FIRST[(nameSeq * 7) % FIRST.length]} ${LAST[(nameSeq * 11 + Math.floor(nameSeq / LAST.length)) % LAST.length]}`
+      if (!usedPeople.has(name)) {
+        usedPeople.add(name)
+        return name
+      }
+    }
   }
+  let bizSeq = 0
+  const usedBiz = new Set<string>()
   const businessName = () => {
-    nameSeq += 1
-    return BUSINESSES[nameSeq % BUSINESSES.length]!
+    for (;;) {
+      bizSeq += 1
+      const name = `${BIZ_PREFIX[(bizSeq * 7) % BIZ_PREFIX.length]} ${BIZ_KIND[(bizSeq * 3) % BIZ_KIND.length]}`
+      if (!usedBiz.has(name)) {
+        usedBiz.add(name)
+        return name
+      }
+    }
   }
   const contact = (name: string) => {
     const slug = name

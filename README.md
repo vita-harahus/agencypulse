@@ -37,11 +37,19 @@ old commission rates.
 - **Commissions:** Upload a carrier statement in any column layout; it finds underpaid, unpaid and foreign lines
 - **Ask the dashboard:** Plain questions answered from live numbers, never beyond what the person may see
 
+A lead page with its brief and activity:
+
+![A lead page with the brief, stage path and activity log](docs/screenshots/lead-detail.png)
+
+A carrier statement checked against the agency's own policies:
+
+![Commission check that finds an underpaid, an unpaid and a foreign line](docs/screenshots/commission-check.png)
+
 ## Roles
 
-- **Owner** sees the whole agency, commissions. Can: everything, including commission statements.
-- **Team lead** sees their own team. Can: reassign leads and set goals in their team.
-- **Agent** sees only their own leads, clients and goal. Can: work their pipeline.
+- **Owner** sees the whole agency and can do everything, including commission statements.
+- **Team lead** sees their own team, reassigns its leads and sets its goals.
+- **Agent** sees only their own leads, clients and goal, and works their pipeline.
 
 Access is checked in one place (`src/lib/scope.ts`) and again on every change (`src/store/ops.ts`), the same way a
 database policy would enforce it in production.
