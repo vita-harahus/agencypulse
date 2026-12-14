@@ -1,0 +1,5 @@
+dist
+dist-preview
+node_modules
+package-lock.json
+coverage

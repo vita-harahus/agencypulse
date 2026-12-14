@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0f1222;
+  --color-ink-2: #3a3f55;
+  --color-muted: #6b7089;
+  --color-faint: #9aa0b5;
+  --color-line: #e6e8ef;
+  --color-line-2: #eff1f6;
+  --color-canvas: #f6f7fa;
+  --color-surface: #ffffff;
+
+  --color-brand: #0f766e;
+  --color-brand-600: #0b5f58;
+  --color-brand-50: #ecfaf7;
+  --color-brand-100: #ccf1ea;
+  --color-night: #0b1f1d;
+  --color-night-2: #12302d;
+  --color-accent: #f59e0b;
+  --color-accent-bg: #fff6e5;
+
+  --color-st-new: #475569;
+  --color-st-new-bg: #f1f5f9;
+  --color-st-contacted: #0369a1;
+  --color-st-contacted-bg: #e8f4fc;
+  --color-st-quoted: #7c3aed;
+  --color-st-quoted-bg: #f3eeff;
+  --color-st-nego: #b45309;
+  --color-st-nego-bg: #fef3e2;
+  --color-st-won: #047857;
+  --color-st-won-bg: #e7f7f0;
+  --color-st-lost: #b91c1c;
+  --color-st-lost-bg: #fdecec;
+
+  --color-danger: #dc2626;
+  --color-danger-bg: #feecec;
+
+  --shadow-card: 0 1px 2px rgba(11, 31, 29, 0.04), 0 1px 1px rgba(15, 18, 34, 0.02);
+  --shadow-pop: 0 12px 32px -8px rgba(15, 18, 34, 0.18), 0 2px 6px rgba(15, 18, 34, 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-[14px] leading-[1.45];
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: var(--color-brand-100);
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d5d8e2 transparent;
+}

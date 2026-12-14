@@ -1,0 +1,126 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowUp, ShieldCheck, Sparkles } from 'lucide-react'
+import { useAppData, useMe } from '@/store/AppData'
+import { ask, SUGGESTED, type Answer } from '@/lib/ask'
+import { ROLE_LABEL } from '@/lib/labels'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/field'
+import { PageHeader } from '@/components/layout/AppShell'
+
+interface Turn {
+  q: string
+  a: Answer
+}
+
+export default function Ask() {
+  const me = useMe()
+  const { scoped, db, now } = useAppData()
+  const [turns, setTurns] = useState<Turn[]>([])
+  const [q, setQ] = useState('')
+  const end = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' })
+  }, [turns])
+
+  const send = (text: string) => {
+    if (!text.trim()) return
+    setTurns((t) => [...t, { q: text.trim(), a: ask(text, scoped, me, db.users, now) }])
+    setQ('')
+  }
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    send(q)
+  }
+
+  return (
+    <div className="mx-auto max-w-[820px]">
+      <PageHeader title="Ask the dashboard" description="Plain questions, answered from live numbers." />
+      <p className="mb-5 flex items-center gap-2 rounded-xl bg-brand-50 px-3.5 py-2.5 text-[12.5px] text-ink-2">
+        <ShieldCheck className="size-4 shrink-0 text-brand" />
+        Answers use only what you can see as {ROLE_LABEL[me.role].toLowerCase()}. Another team's numbers stay hidden.
+      </p>
+
+      <div className="space-y-4">
+        {turns.map((t, i) => (
+          <div key={i} className="space-y-2">
+            <div className="flex justify-end">
+              <p className="max-w-[85%] rounded-2xl rounded-br-md bg-night px-4 py-2.5 text-[13.5px] text-white">
+                {t.q}
+              </p>
+            </div>
+            <Card className="max-w-[92%] p-4">
+              <p className="flex items-start gap-2 text-[14px] leading-snug">
+                <Sparkles className="mt-0.5 size-4 shrink-0 text-brand" />
+                <span>{t.a.text}</span>
+              </p>
+              {t.a.rows && t.a.rows.length > 0 && (
+                <ul className="mt-3 divide-y divide-line-2 rounded-lg border border-line-2">
+                  {t.a.rows.map((r) => (
+                    <li key={r.label} className="flex items-center justify-between gap-3 px-3 py-2 text-[13px]">
+                      <span className="min-w-0 truncate text-ink-2">{r.label}</span>
+                      <span className="num shrink-0 text-right font-semibold">{r.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {t.a.link && (
+                <Link to={t.a.link.to} className="mt-3 inline-block text-[13px] font-medium text-brand hover:underline">
+                  {t.a.link.label} →
+                </Link>
+              )}
+            </Card>
+          </div>
+        ))}
+        <div ref={end} />
+      </div>
+
+      {turns.length === 0 && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {SUGGESTED.map((s) => (
+            <button
+              key={s}
+              onClick={() => send(s)}
+              className="rounded-xl border border-line bg-surface px-4 py-3 text-left text-[13.5px] shadow-card transition hover:border-brand hover:ring-2 hover:ring-brand-100"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <form
+        onSubmit={submit}
+        className="sticky bottom-4 mt-5 flex gap-2 rounded-2xl border border-line bg-surface p-2 shadow-pop"
+      >
+        <Input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="e.g. How much home premium did we write last month?"
+          className="border-0 shadow-none focus:ring-0"
+          aria-label="Your question"
+        />
+        <Button type="submit" size="icon" aria-label="Ask" disabled={!q.trim()}>
+          <ArrowUp />
+        </Button>
+      </form>
+      {turns.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {SUGGESTED.filter((s) => !turns.some((t) => t.q === s))
+            .slice(0, 3)
+            .map((s) => (
+              <button
+                key={s}
+                onClick={() => send(s)}
+                className="rounded-full bg-line-2 px-3 py-1 text-[12px] text-ink-2 hover:bg-line"
+              >
+                {s}
+              </button>
+            ))}
+        </div>
+      )}
+    </div>
+  )
+}
