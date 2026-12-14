@@ -1,7 +1,7 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns'
 import { LINE_LABEL, OPEN_STAGES, SOURCE_LABEL, STAGE_LABEL, STAGE_WEIGHT } from './labels'
 import type { Db, Lead } from './types'
-import { formatMoney } from './utils'
+import { daysText, formatMoney } from './utils'
 
 export interface LeadBrief {
   headline: string
@@ -26,7 +26,7 @@ export function leadBrief(db: Db, lead: Lead, now: Date): LeadBrief {
   const lineRate = sameLineWon + sameLineLost ? sameLineWon / (sameLineWon + sameLineLost) : null
 
   const facts = [
-    `${LINE_LABEL[lead.line]} lead from ${SOURCE_LABEL[lead.source].toLowerCase()}, opened ${age} days ago.`,
+    `${LINE_LABEL[lead.line]} lead from ${SOURCE_LABEL[lead.source].toLowerCase()}, opened ${daysText(age)} ago.`,
     `${calls} call${calls === 1 ? '' : 's'} and ${emails} email${emails === 1 ? '' : 's'} logged so far.`,
   ]
   if (lineRate !== null)
@@ -51,9 +51,9 @@ export function leadBrief(db: Db, lead: Lead, now: Date): LeadBrief {
 
   const late = lead.next_step_at !== null && differenceInCalendarDays(now, parseISO(lead.next_step_at)) > 0
   const risk = late
-    ? `The follow-up was due ${differenceInCalendarDays(now, parseISO(lead.next_step_at!))} days ago.`
+    ? `The follow-up was due ${daysText(differenceInCalendarDays(now, parseISO(lead.next_step_at!)))} ago.`
     : idle >= 7
-      ? `Nobody has touched this lead for ${idle} days.`
+      ? `Nobody has touched this lead for ${daysText(idle)}.`
       : !lead.next_step
         ? 'There is no next step planned.'
         : null

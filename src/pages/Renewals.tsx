@@ -19,7 +19,7 @@ function riskOf(policies: Policy[], p: Policy) {
   const lines = new Set(mine.filter((x) => x.status === 'active').map((x) => x.line)).size
   const lapsedBefore = mine.some((x) => x.status === 'lapsed')
   if (lapsedBefore) return { level: 'high' as const, why: 'Let a policy lapse before' }
-  if (lines <= 1 && p.premium > 2500) return { level: 'high' as const, why: 'Large premium, no bundle' }
+  if (lines <= 1 && p.premium > 12000) return { level: 'high' as const, why: 'Large premium, no bundle' }
   if (lines <= 1) return { level: 'medium' as const, why: 'Only one line with you' }
   return { level: 'low' as const, why: `${lines} lines bundled` }
 }
@@ -114,7 +114,7 @@ export default function Renewals() {
                         <span className="block truncate text-[13.5px] font-semibold">{c?.name}</span>
                         <span className="flex min-w-0 flex-wrap items-center gap-x-2 text-[12px] text-muted">
                           <LineTag line={p.line} />
-                          <span>in {left} days</span>
+                          <span>{left === 0 ? 'today' : `in ${left} ${left === 1 ? 'day' : 'days'}`}</span>
                           {me.role !== 'agent' && <span className="truncate">· {agent(p.agent_id)}</span>}
                         </span>
                       </span>
@@ -143,8 +143,8 @@ export default function Renewals() {
             <CardHeader title="Why the risk score" />
             <ul className="space-y-2 px-5 pb-5 text-[13px] text-ink-2">
               <li>
-                <span className="font-semibold text-st-lost">High:</span> let a policy lapse before, or a large premium
-                with no other line.
+                <span className="font-semibold text-st-lost">High:</span> let a policy lapse before, or a premium over
+                $12K with no other line.
               </li>
               <li>
                 <span className="font-semibold text-st-nego">Watch:</span> only one line with the agency.

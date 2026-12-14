@@ -20,6 +20,7 @@ export const formatCompactMoney = (n: number) => (Math.abs(n) < 1000 ? money0.fo
 export const formatPct = (n: number) => pct.format(n)
 export const formatDate = (iso: string) => format(parseISO(iso), 'MMM d, yyyy')
 export const formatShortDate = (iso: string) => format(parseISO(iso), 'MMM d')
+export const daysText = (n: number) => (n === 1 ? '1 day' : `${n} days`)
 export const timeAgo = (iso: string) => `${formatDistanceToNowStrict(parseISO(iso))} ago`
 
 export function initials(name: string) {
