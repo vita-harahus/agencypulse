@@ -3,7 +3,9 @@
 A sales CRM and live dashboard for an independent insurance agency: lead pipeline, clients and policies, renewals at
 risk, team goals, carrier commission checks, and a dashboard you can ask questions in plain English.
 
-![AgencyPulse dashboard for the agency owner](docs/screenshots/dashboard-owner.png)
+![AgencyPulse dashboard for the agency owner, dark theme](docs/screenshots/dashboard-owner.png)
+
+Two themes, switched in the sidebar: black with silver, and white with orange.
 
 ## Try it
 
@@ -36,14 +38,8 @@ old commission rates.
 - **Team & goals:** Monthly premium and policy goals per agent, progress, win rate and pipeline
 - **Commissions:** Upload a carrier statement in any column layout; it finds underpaid, unpaid and foreign lines
 - **Ask the dashboard:** Plain questions answered from live numbers, never beyond what the person may see
-
-A lead page with its brief and activity:
-
-![A lead page with the brief, stage path and activity log](docs/screenshots/lead-detail.png)
-
-A carrier statement checked against the agency's own policies:
-
-![Commission check that finds an underpaid, an unpaid and a foreign line](docs/screenshots/commission-check.png)
+- **Copilot:** A panel on every page that reads the live numbers and suggests the next few things worth doing
+- **Command palette:** Cmd+K (Ctrl+K) to jump to any page, lead or client, or to ask a question
 
 ## Roles
 
