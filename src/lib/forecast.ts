@@ -91,7 +91,7 @@ export function forecast(db: Db, now: Date, s: Scenario, months = 12): ForecastM
 export function renewalHeat(policies: Policy[], now: Date, months = 12) {
   const first = startOfMonth(now)
   const keys = Array.from({ length: months }, (_, i) => format(addMonths(first, i), 'yyyy-MM'))
-  const rows = LINES.map((line: Line) => ({
+  const all = LINES.map((line: Line) => ({
     line,
     cells: keys.map((k) =>
       sum(
@@ -101,6 +101,8 @@ export function renewalHeat(policies: Policy[], now: Date, months = 12) {
       ),
     ),
   }))
+  // Life policies renew in years, not months; a row of empty cells only adds noise.
+  const rows = all.filter((r) => r.cells.some((v) => v > 0))
   const max = Math.max(1, ...rows.flatMap((r) => r.cells))
   return { keys, labels: keys.map((k) => format(parseISO(`${k}-01`), 'MMM')), rows, max }
 }

@@ -31,9 +31,11 @@ describe('forecast', () => {
     expect(r).toBeLessThanOrEqual(0.99)
   })
 
-  it('builds a heatmap with one row per line', () => {
+  it('builds a heatmap with a row for each line that renews this year', () => {
     const h = renewalHeat(db.policies, NOW)
-    expect(h.rows).toHaveLength(5)
+    expect(h.rows.length).toBeGreaterThan(0)
+    expect(h.rows.length).toBeLessThanOrEqual(5)
+    expect(h.rows.every((r) => r.cells.some((v) => v > 0))).toBe(true)
     expect(h.rows.every((r) => r.cells.length === 12)).toBe(true)
     expect(h.max).toBeGreaterThan(0)
   })

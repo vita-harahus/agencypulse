@@ -38,7 +38,7 @@ export function LeadFilters({
             onClick={() => onChange({ ...value, view: v.id })}
             className={
               value.view === v.id
-                ? 'rounded-full bg-night px-3 py-1.5 text-[12.5px] font-semibold text-white'
+                ? 'rounded-full bg-night px-3 py-1.5 text-[12.5px] font-semibold text-on-night'
                 : 'rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px] font-medium text-ink-2 hover:border-faint'
             }
           >

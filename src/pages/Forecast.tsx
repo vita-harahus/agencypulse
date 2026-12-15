@@ -73,7 +73,9 @@ export default function Forecast() {
   const renewing = sum(rows.map((r) => r.retained + r.churned))
   const onePoint = Math.round(renewing * 0.01)
   const peak = heat.rows
-    .flatMap((r) => r.cells.map((v, i) => ({ line: r.line, month: heat.labels[i], v })))
+    // Skip the next two months: there is no longer six weeks to prepare for them.
+    .flatMap((r) => r.cells.map((v, i) => ({ line: r.line, month: heat.labels[i], v, i })))
+    .filter((x) => x.i >= 2)
     .sort((a, b) => b.v - a.v)[0]
   const delta = total - baseTotal
 
@@ -217,7 +219,7 @@ export default function Forecast() {
               Each point of retention is worth <b className="text-ink">{formatMoney(onePoint)}</b>
               {peak && peak.v > 0 && (
                 <>
-                  . Your heaviest renewal month is <b className="text-ink">{peak.month}</b> in{' '}
+                  . Your heaviest renewal month ahead is <b className="text-ink">{peak.month}</b> in{' '}
                   <b className="text-ink">{LINE_LABEL[peak.line]}</b> ({formatMoney(peak.v)}), so start outreach six
                   weeks before
                 </>
