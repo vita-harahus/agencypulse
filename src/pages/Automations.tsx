@@ -24,7 +24,7 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
       onClick={() => onChange(!on)}
       className={cn(
         'relative h-6 w-11 shrink-0 rounded-full ring-1 transition-colors',
-        on ? 'bg-[image:var(--metal-soft)] ring-transparent' : 'bg-canvas ring-line',
+        on ? 'bg-[image:var(--fill)] ring-transparent' : 'bg-canvas ring-line',
       )}
     >
       <span

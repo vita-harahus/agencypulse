@@ -66,7 +66,7 @@ export function Progress({
   tone?: 'brand' | 'accent' | 'danger'
 }) {
   const pct = Math.max(0, Math.min(1, value))
-  const color = tone === 'brand' ? 'bg-[image:var(--metal-soft)]' : tone === 'accent' ? 'bg-accent' : 'bg-danger'
+  const color = tone === 'brand' ? 'bg-[image:var(--fill)]' : tone === 'accent' ? 'bg-accent' : 'bg-danger'
   return (
     <div className={cn('h-1.5 overflow-hidden rounded-full bg-line-2', className)}>
       <div

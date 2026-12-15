@@ -5,9 +5,9 @@ import { cn, initials } from '@/lib/utils'
 const AVATAR_COLORS = [
   'bg-[linear-gradient(135deg,#f4f4f6,#9a9aa3)] text-[#0a0a0b]',
   'bg-[linear-gradient(135deg,#3a3a42,#16161a)] text-[#f4f4f6] ring-1 ring-white/15',
-  'bg-[linear-gradient(135deg,#ffb37f,#ff5a00)] text-white',
+  'bg-[image:var(--fill)] text-white',
   'bg-[linear-gradient(135deg,#d6d6dc,#6b6b74)] text-[#0a0a0b]',
-  'bg-[linear-gradient(135deg,#26262c,#0a0a0b)] text-[#ffb37f] ring-1 ring-white/10',
+  'bg-[linear-gradient(135deg,#26262c,#0a0a0b)] text-brand ring-1 ring-white/10',
 ]
 
 export function Avatar({ name, size = 28, className }: { name: string; size?: number; className?: string }) {

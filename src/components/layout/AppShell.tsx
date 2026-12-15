@@ -45,7 +45,7 @@ const NAV: { to: string; label: string; icon: typeof Gauge; show: (r: Role) => b
 ]
 
 const ROLE_PILL: Record<Role, string> = {
-  owner: 'bg-[#ff5a00]/20 text-[#ffb37f]',
+  owner: 'bg-brand/20 text-brand',
   manager: 'bg-white/15 text-white',
   agent: 'bg-white/10 text-white/80',
 }
@@ -78,7 +78,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           'absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]',
           theme === 'light'
             ? 'translate-x-full bg-[linear-gradient(135deg,#ff9a5c,#ff5a00)] shadow-[0_0_18px_-2px_rgba(255,90,0,.6)]'
-            : 'bg-[linear-gradient(120deg,#ff5a92,#d7266f_45%,#7c3aed)] shadow-[0_0_18px_-2px_rgba(215,38,111,.65)]',
+            : 'bg-[linear-gradient(135deg,#3b1529,#1b1024)] shadow-[inset_0_0_0_1px_rgba(217,133,166,.55),0_0_16px_-4px_rgba(217,133,166,.45)]',
         )}
       />
       {(
@@ -94,7 +94,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           onClick={() => setTheme(id)}
           className={cn(
             'relative z-10 inline-flex h-7 items-center justify-center gap-1.5 rounded-full text-[12px] font-medium transition-colors',
-            theme === id ? 'text-white' : 'text-white/55 hover:text-white',
+            theme === id ? (id === 'dark' ? 'text-[#f3cbdb]' : 'text-white') : 'text-white/55 hover:text-white',
           )}
         >
           <Icon className="size-3.5" /> {label}

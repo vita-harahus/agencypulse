@@ -1,15 +1,21 @@
 // A rising "A": two strokes meet at a peak, with a single point where the crossbar would be.
-// It reads as an agency mark and as growth. The tile takes the theme's accent gradient.
+// It reads as an agency mark and as growth. The tile follows the theme: a dim neon edge in dark, orange in light.
 export function LogoMark({ size = 30 }: { size?: number }) {
   return (
     <span
       aria-hidden
-      className="relative inline-flex shrink-0 items-center justify-center rounded-[9px] bg-[image:var(--metal-soft)] shadow-[inset_0_1px_0_rgb(255_255_255/0.45),inset_0_0_0_1px_rgb(255_255_255/0.14),0_6px_18px_-8px_var(--glow-strong)]"
+      className="mark-tile relative inline-flex shrink-0 items-center justify-center rounded-[9px]"
       style={{ width: size, height: size }}
     >
       <svg width={size * 0.7} height={size * 0.7} viewBox="0 0 24 24" fill="none">
-        <path d="M5 19.5 12 5.5l7 14" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="14.6" r="2" fill="#fff" />
+        <path
+          d="M5 19.5 12 5.5l7 14"
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="14.6" r="2" fill="currentColor" />
       </svg>
     </span>
   )
