@@ -108,7 +108,7 @@ export default function Ask() {
 
       <form
         onSubmit={submit}
-        className="sticky bottom-4 mt-5 flex gap-2 rounded-2xl border border-line bg-surface p-2 shadow-pop"
+        className="sticky bottom-4 mt-5 flex items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-3 shadow-pop"
       >
         <Input
           value={q}
@@ -117,7 +117,7 @@ export default function Ask() {
           className="border-0 shadow-none focus:ring-0"
           aria-label="Your question"
         />
-        <Button type="submit" size="icon" aria-label="Ask" disabled={!q.trim()}>
+        <Button type="submit" size="icon" aria-label="Ask" disabled={!q.trim()} className="shrink-0">
           <ArrowUp />
         </Button>
       </form>
