@@ -259,7 +259,7 @@ export default function Commissions() {
                         onClick={() => setShow(id)}
                         className={cn(
                           'rounded-full px-2.5 py-1 text-[12px] font-medium',
-                          show === id ? 'bg-night text-white' : 'bg-line-2 text-ink-2 hover:bg-line',
+                          show === id ? 'bg-night text-on-night' : 'bg-line-2 text-ink-2 hover:bg-line',
                         )}
                       >
                         {label}

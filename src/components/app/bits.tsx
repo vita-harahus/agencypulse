@@ -66,7 +66,7 @@ export function Progress({
   tone?: 'brand' | 'accent' | 'danger'
 }) {
   const pct = Math.max(0, Math.min(1, value))
-  const color = tone === 'brand' ? 'bg-brand' : tone === 'accent' ? 'bg-accent' : 'bg-danger'
+  const color = tone === 'brand' ? 'bg-[image:var(--metal-soft)]' : tone === 'accent' ? 'bg-accent' : 'bg-danger'
   return (
     <div className={cn('h-1.5 overflow-hidden rounded-full bg-line-2', className)}>
       <div
@@ -96,7 +96,7 @@ export function Kpi({
         <p className="truncate text-[12.5px] font-medium text-muted">{label}</p>
         {icon && <span className="text-faint">{icon}</span>}
       </div>
-      <p className="num mt-2 text-[26px] font-semibold leading-none tracking-[-0.03em] sm:text-[28px]">{value}</p>
+      <p className="num display metal-text mt-3 text-[34px] sm:text-[38px]">{value}</p>
       {foot && <div className="mt-3">{foot}</div>}
     </Card>
   )

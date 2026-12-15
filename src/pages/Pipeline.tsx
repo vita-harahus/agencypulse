@@ -109,7 +109,7 @@ export default function Pipeline() {
                 onClick={() => setMode(id)}
                 className={cn(
                   'inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium',
-                  mode === id ? 'bg-night text-white' : 'text-ink-2 hover:bg-line-2',
+                  mode === id ? 'bg-night text-on-night' : 'text-ink-2 hover:bg-line-2',
                 )}
               >
                 <Icon className="size-4" /> {label}
@@ -135,7 +135,7 @@ export default function Pipeline() {
                 className={cn(
                   'flex items-center justify-between gap-1 rounded-lg border px-2.5 py-2 text-[12.5px] font-medium',
                   (columns.includes(mobileStage) ? mobileStage : columns[0]) === s
-                    ? 'border-night bg-night text-white'
+                    ? 'border-night bg-night text-on-night'
                     : 'border-line bg-surface text-ink-2',
                 )}
               >

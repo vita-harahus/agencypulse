@@ -3,11 +3,11 @@ import type { LucideIcon } from 'lucide-react'
 import { cn, initials } from '@/lib/utils'
 
 const AVATAR_COLORS = [
-  'bg-[#E0E7FF] text-[#3730A3]',
-  'bg-[#FCE7F3] text-[#9D174D]',
-  'bg-[#DCFCE7] text-[#166534]',
-  'bg-[#FEF3C7] text-[#92400E]',
-  'bg-[#E0F2FE] text-[#075985]',
+  'bg-[linear-gradient(135deg,#f4f4f6,#9a9aa3)] text-[#0a0a0b]',
+  'bg-[linear-gradient(135deg,#3a3a42,#16161a)] text-[#f4f4f6] ring-1 ring-white/15',
+  'bg-[linear-gradient(135deg,#ffb37f,#ff5a00)] text-white',
+  'bg-[linear-gradient(135deg,#d6d6dc,#6b6b74)] text-[#0a0a0b]',
+  'bg-[linear-gradient(135deg,#26262c,#0a0a0b)] text-[#ffb37f] ring-1 ring-white/10',
 ]
 
 export function Avatar({ name, size = 28, className }: { name: string; size?: number; className?: string }) {
@@ -44,7 +44,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-      <div className="mb-3 flex size-11 items-center justify-center rounded-xl bg-line-2 text-muted">
+      <div className="mb-3 flex size-11 items-center justify-center rounded-xl bg-line-2 text-muted ring-1 ring-line">
         <Icon className="size-5" />
       </div>
       <p className="font-medium">{title}</p>

@@ -46,7 +46,7 @@ export default function Login() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-night px-12 py-12 text-white lg:flex lg:flex-col">
+      <section className="relative hidden overflow-hidden bg-side px-12 py-12 text-white lg:flex lg:flex-col">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-brand/40 blur-3xl"
@@ -60,14 +60,12 @@ export default function Login() {
         </div>
         <div className="relative mt-auto max-w-[520px]">
           <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">Insurance agency CRM</p>
-          <h1 className="mt-3 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em]">
-            Know where every policy, lead and renewal stands, today.
-          </h1>
+          <h1 className="display mt-3 text-[52px]">Know where every policy, lead and renewal stands, today.</h1>
           <ul className="mt-8 space-y-3.5">
             {POINTS.map((p) => (
               <li key={p.text} className="flex items-center gap-3 text-[14.5px] text-white/80">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
-                  <p.icon className="size-4 text-brand-100" />
+                  <p.icon className="size-4 text-white/80" />
                 </span>
                 {p.text}
               </li>

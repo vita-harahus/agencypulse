@@ -64,7 +64,7 @@ export default function Renewals() {
                 onClick={() => setDays(w)}
                 className={cn(
                   'h-8 rounded-md px-3 text-[13px] font-medium',
-                  days === w ? 'bg-night text-white' : 'text-ink-2 hover:bg-line-2',
+                  days === w ? 'bg-night text-on-night' : 'text-ink-2 hover:bg-line-2',
                 )}
               >
                 {w} days

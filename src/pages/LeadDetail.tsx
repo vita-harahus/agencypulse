@@ -105,9 +105,7 @@ export default function LeadDetail() {
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="truncate text-[22px] font-semibold tracking-[-0.02em] sm:text-2xl">
-              {lead.company ?? lead.name}
-            </h1>
+            <h1 className="display metal-text truncate text-[32px] sm:text-[40px]">{lead.company ?? lead.name}</h1>
             <StageBadge stage={lead.stage} />
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
@@ -141,8 +139,8 @@ export default function LeadDetail() {
                 onClick={() => pickStage(s)}
                 className={cn(
                   'flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border text-[12.5px] font-medium transition',
-                  current && s === 'lost' && 'border-st-lost bg-st-lost text-white',
-                  current && s !== 'lost' && 'border-brand bg-brand text-white',
+                  current && s === 'lost' && 'border-st-lost bg-st-lost text-on-night',
+                  current && s !== 'lost' && 'border-brand bg-brand text-on-brand',
                   done && 'border-brand-100 bg-brand-50 text-brand',
                   !current && !done && 'border-line bg-surface text-ink-2 enabled:hover:border-faint',
                   'disabled:cursor-default',
@@ -159,7 +157,7 @@ export default function LeadDetail() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
           <Card className="overflow-hidden">
-            <div className="flex items-center gap-2 border-b border-line-2 bg-[linear-gradient(120deg,#ECFAF7,#FFF6E5)] px-5 py-3">
+            <div className="flex items-center gap-2 border-b border-line-2 bg-[linear-gradient(120deg,var(--brand-50),var(--accent-bg))] px-5 py-3">
               <Sparkles className="size-4 text-brand" />
               <p className="text-[13px] font-semibold">Lead brief</p>
               <span className="ml-auto text-[11px] text-muted">Built from notes and dates</span>
@@ -216,7 +214,7 @@ export default function LeadDetail() {
                       onClick={() => setKind(k)}
                       className={cn(
                         'inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] font-medium capitalize',
-                        kind === k ? 'bg-night text-white' : 'bg-surface text-ink-2 ring-1 ring-line',
+                        kind === k ? 'bg-night text-on-night' : 'bg-surface text-ink-2 ring-1 ring-line',
                       )}
                     >
                       <Icon className="size-3.5" /> {k}
@@ -236,7 +234,7 @@ export default function LeadDetail() {
                     <span
                       className={cn(
                         'absolute -left-[31px] top-0 flex size-5 items-center justify-center rounded-full ring-4 ring-surface',
-                        n.kind === 'stage' ? 'bg-brand text-white' : 'bg-line-2 text-muted',
+                        n.kind === 'stage' ? 'bg-brand text-on-brand' : 'bg-line-2 text-muted',
                       )}
                     >
                       <Icon className="size-3" />

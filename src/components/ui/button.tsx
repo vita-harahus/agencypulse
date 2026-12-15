@@ -4,21 +4,20 @@ import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+  'sheen group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[transform,filter,background-color,color,box-shadow] duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform hover:[&_svg:last-child]:translate-x-0.5',
   {
     variants: {
       variant: {
-        primary:
-          'bg-brand text-white hover:bg-brand-600 shadow-[0_1px_0_rgba(255,255,255,0.15)_inset,0_1px_2px_rgba(31,75,255,0.3)]',
-        secondary: 'bg-surface text-ink border border-line hover:bg-canvas shadow-card',
+        primary: 'btn-metal',
+        secondary: 'bg-surface text-ink ring-1 ring-line hover:ring-brand/40 hover:bg-surface-2 shadow-card',
         ghost: 'text-ink-2 hover:bg-line-2 hover:text-ink',
-        danger: 'bg-danger text-white hover:bg-red-700',
-        ai: 'text-white bg-[linear-gradient(135deg,#0F766E_0%,#0E7490_55%,#F59E0B_140%)] hover:brightness-110 shadow-[0_1px_2px_rgba(15,118,110,0.35)]',
+        danger: 'bg-danger text-white hover:brightness-110',
+        ai: 'ai-ring bg-surface text-ink shadow-card hover:bg-surface-2 [&_svg:first-child]:text-brand',
       },
       size: {
-        sm: 'h-8 px-3 text-[13px]',
-        md: 'h-9 px-3.5 text-sm',
-        lg: 'h-11 px-5 text-[15px]',
+        sm: 'h-8 px-3.5 text-[13px]',
+        md: 'h-9 px-4 text-sm',
+        lg: 'h-11 px-6 text-[15px]',
         icon: 'size-9',
       },
     },

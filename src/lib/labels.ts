@@ -69,9 +69,9 @@ export const POLICY_STATUS_STYLE: Record<PolicyStatus, string> = {
 }
 
 export const LINE_COLOR: Record<Line, string> = {
-  auto: '#0F766E',
-  home: '#0369A1',
-  life: '#B45309',
-  health: '#DB2777',
-  commercial: '#7C3AED',
+  auto: 'var(--chart-1)',
+  home: 'var(--chart-2)',
+  life: 'var(--chart-3)',
+  health: 'var(--chart-4)',
+  commercial: 'var(--chart-5)',
 }

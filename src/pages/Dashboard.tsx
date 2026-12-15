@@ -43,10 +43,10 @@ import { PageHeader } from '@/components/layout/AppShell'
 import { ChartTooltip, Delta, Kpi, Progress } from '@/components/app/bits'
 
 const STAGE_FILL: Record<string, string> = {
-  new: '#94A3B8',
-  contacted: '#0369A1',
-  quoted: '#7C3AED',
-  negotiation: '#D97706',
+  new: 'var(--chart-4)',
+  contacted: 'var(--chart-3)',
+  quoted: 'var(--chart-2)',
+  negotiation: 'var(--chart-1)',
 }
 
 function greeting(d: Date) {
@@ -108,7 +108,11 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader
-        title={`${greeting(now)}, ${me.full_name.split(' ')[0]}`}
+        title={
+          <>
+            {greeting(now)}, <em className="italic">{me.full_name.split(' ')[0]}</em>
+          </>
+        }
         description={`${format(now, 'EEEE, MMMM d')} · ${scopeText}`}
         actions={
           <Link to="/ask">
@@ -212,17 +216,22 @@ export default function Dashboard() {
               <AreaChart data={m.trend} margin={{ left: 0, right: 12, top: 8 }}>
                 <defs>
                   <linearGradient id="prem" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0F766E" stopOpacity={0.28} />
-                    <stop offset="100%" stopColor="#0F766E" stopOpacity={0} />
+                    <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#EFF1F6" vertical={false} />
-                <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: '#6B7089' }} />
+                <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fontSize: 12, fill: 'var(--muted)' }}
+                />
                 <YAxis
                   width={52}
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fontSize: 12, fill: '#6B7089' }}
+                  tick={{ fontSize: 12, fill: 'var(--muted)' }}
                   tickFormatter={(v: number) => formatCompactMoney(v)}
                 />
                 <Tooltip content={<ChartTooltip format={formatMoney} />} />
@@ -230,7 +239,7 @@ export default function Dashboard() {
                   name="Premium"
                   type="monotone"
                   dataKey="premium"
-                  stroke="#0F766E"
+                  stroke="var(--chart-1)"
                   strokeWidth={2.2}
                   fill="url(#prem)"
                 />
@@ -304,7 +313,7 @@ export default function Dashboard() {
                   <span
                     className={cn(
                       'num flex size-6 shrink-0 items-center justify-center rounded-md text-[12px] font-semibold',
-                      i === 0 ? 'bg-accent text-night' : 'bg-line-2 text-muted',
+                      i === 0 ? 'btn-metal' : 'bg-line-2 text-muted',
                     )}
                   >
                     {i + 1}
@@ -398,9 +407,9 @@ export default function Dashboard() {
                     interval={0}
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 12, fill: '#3A3F55' }}
+                    tick={{ fontSize: 12, fill: 'var(--ink-2)' }}
                   />
-                  <Tooltip cursor={{ fill: '#F6F7FA' }} content={<ChartTooltip format={formatMoney} />} />
+                  <Tooltip cursor={{ fill: 'var(--line-2)' }} content={<ChartTooltip format={formatMoney} />} />
                   <Bar name="Premium" dataKey="premium" radius={[0, 4, 4, 0]} barSize={12}>
                     {m.lines.map((l) => (
                       <Cell key={l.line} fill={LINE_COLOR[l.line]} />
@@ -430,7 +439,7 @@ function MyMonth() {
     <Card className="min-w-0 xl:col-span-2">
       <CardHeader title="My month" description={row?.goal ? `Goal ${formatMoney(row.goal)}` : 'No goal set yet'} />
       <div className="grid gap-5 px-5 pb-5 md:grid-cols-[220px_1fr]">
-        <div className="rounded-xl bg-night p-4 text-white">
+        <div className="rounded-2xl bg-side p-4 text-white ring-1 ring-white/10">
           <p className="text-[12px] text-white/60">Still to write</p>
           <p className="num mt-1 text-[28px] font-semibold tracking-[-0.03em]">
             {left === null ? '—' : formatMoney(left)}

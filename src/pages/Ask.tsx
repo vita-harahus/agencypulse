@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUp, ShieldCheck, Sparkles } from 'lucide-react'
 import { useAppData, useMe } from '@/store/AppData'
 import { ask, SUGGESTED, type Answer } from '@/lib/ask'
@@ -20,6 +20,7 @@ export default function Ask() {
   const [turns, setTurns] = useState<Turn[]>([])
   const [q, setQ] = useState('')
   const end = useRef<HTMLDivElement>(null)
+  const [params, setParams] = useSearchParams()
 
   useEffect(() => {
     end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' })
@@ -30,6 +31,17 @@ export default function Ask() {
     setTurns((t) => [...t, { q: text.trim(), a: ask(text, scoped, me, db.users, now) }])
     setQ('')
   }
+  // A question can arrive from the Copilot or the command palette as ?q=.
+  const incoming = params.get('q')
+  const [seen, setSeen] = useState<string | null>(null)
+  if (incoming !== seen) {
+    setSeen(incoming)
+    if (incoming) setTurns((t) => [...t, { q: incoming, a: ask(incoming, scoped, me, db.users, now) }])
+  }
+  useEffect(() => {
+    if (incoming) setParams({}, { replace: true })
+  }, [incoming, setParams])
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
     send(q)
@@ -47,14 +59,14 @@ export default function Ask() {
         {turns.map((t, i) => (
           <div key={i} className="space-y-2">
             <div className="flex justify-end">
-              <p className="max-w-[85%] rounded-2xl rounded-br-md bg-night px-4 py-2.5 text-[13.5px] text-white">
+              <p className="max-w-[85%] rounded-2xl rounded-br-md bg-night px-4 py-2.5 text-[13.5px] text-on-night">
                 {t.q}
               </p>
             </div>
             <Card className="max-w-[92%] p-4">
               <p className="flex items-start gap-2 text-[14px] leading-snug">
                 <Sparkles className="mt-0.5 size-4 shrink-0 text-brand" />
-                <span>{t.a.text}</span>
+                <Typed text={t.a.text} animate={i === turns.length - 1} />
               </p>
               {t.a.rows && t.a.rows.length > 0 && (
                 <ul className="mt-3 divide-y divide-line-2 rounded-lg border border-line-2">
@@ -122,5 +134,22 @@ export default function Ask() {
         </div>
       )}
     </div>
+  )
+}
+
+/** Reveals the newest answer word by word, the way a model streams it. */
+function Typed({ text, animate }: { text: string; animate: boolean }) {
+  const words = text.split(' ')
+  const [n, setN] = useState(animate ? 0 : words.length)
+  useEffect(() => {
+    if (n >= words.length) return
+    const id = window.setTimeout(() => setN((x) => x + 1), 28)
+    return () => window.clearTimeout(id)
+  }, [n, words.length])
+  return (
+    <span>
+      {words.slice(0, n).join(' ')}
+      {n < words.length && <span className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-brand align-[-2px]" />}
+    </span>
   )
 }

@@ -107,7 +107,7 @@ export default function Clients() {
                 <span
                   className={cn(
                     'flex size-10 shrink-0 items-center justify-center rounded-xl',
-                    r.c.kind === 'business' ? 'bg-st-quoted-bg text-st-quoted' : 'bg-brand-50 text-brand',
+                    r.c.kind === 'business' ? 'bg-night text-on-night' : 'bg-brand-50 text-brand ring-1 ring-line',
                   )}
                 >
                   {r.c.kind === 'business' ? <Building2 className="size-5" /> : <UserIcon className="size-5" />}
@@ -128,9 +128,9 @@ export default function Clients() {
                   {r.lines.map((l) => (
                     <span
                       key={l}
-                      className="rounded px-1.5 py-0.5 font-medium capitalize text-white"
-                      style={{ background: LINE_COLOR[l] }}
+                      className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-medium capitalize text-ink-2 ring-1 ring-line"
                     >
+                      <span className="size-1.5 rounded-full" style={{ background: LINE_COLOR[l] }} />
                       {l}
                     </span>
                   ))}

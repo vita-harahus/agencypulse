@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Lightbulb, Mail, MapPin, Phone, XCircle } from 'lucide-react'
+import { ArrowLeft, Check, Lightbulb, Mail, MapPin, Phone, XCircle } from 'lucide-react'
 import { useAppData } from '@/store/AppData'
 import { LINE_LABEL, LINES } from '@/lib/labels'
 import { sum } from '@/lib/metrics'
@@ -42,7 +42,7 @@ export default function ClientDetail() {
         <ArrowLeft className="size-4" /> Clients
       </Link>
       <div className="mb-5 flex flex-col gap-1">
-        <h1 className="text-[22px] font-semibold tracking-[-0.02em] sm:text-2xl">{client.name}</h1>
+        <h1 className="display metal-text text-[32px] sm:text-[40px]">{client.name}</h1>
         <p className="text-[13px] text-muted">
           {client.kind === 'business' ? 'Business client' : 'Personal client'} since {formatDate(client.since)}
         </p>
@@ -71,7 +71,7 @@ export default function ClientDetail() {
                 return (
                   <li
                     key={p.id}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-5 py-3 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_110px_100px] sm:items-center"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-5 py-3 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_150px_96px] sm:items-center"
                   >
                     <span className="min-w-0">
                       <span className="block truncate font-mono text-[12.5px] text-ink-2">{p.number}</span>
@@ -86,7 +86,9 @@ export default function ClientDetail() {
                     </span>
                     <span className="num text-[13px] sm:text-right">
                       <span className="font-semibold">{formatMoney(p.premium)}</span>
-                      <span className="block text-[11.5px] text-muted">renews {formatDate(p.renews_at)}</span>
+                      <span className="block whitespace-nowrap text-[11.5px] text-muted">
+                        renews {formatDate(p.renews_at)}
+                      </span>
                     </span>
                   </li>
                 )
@@ -131,19 +133,19 @@ export default function ClientDetail() {
             )}
           </Card>
           <Card className="p-5">
-            <p className="mb-2 text-[13px] font-semibold">Coverage map</p>
-            <div className="grid grid-cols-5 gap-1.5">
+            <p className="mb-3 text-[13px] font-semibold">Coverage map</p>
+            <div className="flex flex-wrap gap-1.5">
               {LINES.map((l) => (
                 <span
                   key={l}
-                  title={LINE_LABEL[l]}
                   className={
                     held.has(l)
-                      ? 'rounded-md bg-brand py-1.5 text-center text-[10.5px] font-semibold capitalize text-white'
-                      : 'rounded-md bg-line-2 py-1.5 text-center text-[10.5px] font-medium capitalize text-faint'
+                      ? 'btn-metal inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-semibold'
+                      : 'inline-flex items-center rounded-full px-3 py-1 text-[12px] font-medium text-faint ring-1 ring-line'
                   }
                 >
-                  {l}
+                  {held.has(l) && <Check className="size-3" />}
+                  {LINE_LABEL[l]}
                 </span>
               ))}
             </div>
