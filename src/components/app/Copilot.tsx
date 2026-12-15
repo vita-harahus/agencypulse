@@ -37,12 +37,12 @@ export function Copilot() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close assistant' : 'Open assistant'}
-        className="ai-ring fixed bottom-5 right-5 z-40 flex h-12 items-center gap-2.5 rounded-full bg-surface pl-2 pr-4 text-[13px] font-medium text-ink shadow-pop transition active:scale-95"
+        title="Copilot"
+        className="ai-ring fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-surface shadow-pop transition hover:-translate-y-0.5 active:scale-95"
       >
-        <span className="orb size-8 rounded-full" />
-        <span className="hidden sm:inline">Copilot</span>
+        <span className="orb size-10 rounded-full" />
         {hints.length > 0 && (
-          <span className="num flex size-5 items-center justify-center rounded-full bg-brand text-[11px] font-semibold text-on-brand">
+          <span className="num absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-brand text-[11px] font-semibold text-on-brand ring-2 ring-surface">
             {hints.length}
           </span>
         )}

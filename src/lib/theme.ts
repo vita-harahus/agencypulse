@@ -5,9 +5,9 @@ const KEY = 'agencypulse.theme'
 
 function read(): Theme {
   try {
-    return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'
+    return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
@@ -23,8 +23,8 @@ export function useTheme() {
       listeners.add(cb)
       return () => listeners.delete(cb)
     },
-    () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'),
-    () => 'dark' as Theme,
+    () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'),
+    () => 'light' as Theme,
   )
   const setTheme = useCallback((t: Theme) => {
     try {
