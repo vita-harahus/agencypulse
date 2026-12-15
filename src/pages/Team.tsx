@@ -139,44 +139,51 @@ function AgentGoal({ agent, month, readOnly }: { agent: User; month: Date; readO
           {goal ? `Goal ${formatMoney(goal.premium)}, ${goal.policies} policies` : 'No goal for this month'}
         </p>
       ) : (
-        <form
-          className="mt-3 grid grid-cols-[minmax(0,1fr)_80px_auto] gap-2"
-          onSubmit={(e) => {
-            e.preventDefault()
-            try {
-              setGoal({
-                agent_id: agent.id,
-                month: format(month, 'yyyy-MM-01'),
-                premium: Number(premium) || 0,
-                policies: Number(policies) || 0,
-              })
-              toast.success(`Goal saved for ${agent.full_name.split(' ')[0]}`)
-            } catch (err) {
-              toast.error((err as Error).message)
-            }
-          }}
-        >
-          <Input
-            type="number"
-            min={0}
-            step={500}
-            value={premium}
-            onChange={(e) => setPremium(e.target.value)}
-            placeholder="Premium goal"
-            aria-label={`Premium goal for ${agent.full_name}`}
-          />
-          <Input
-            type="number"
-            min={0}
-            value={policies}
-            onChange={(e) => setPolicies(e.target.value)}
-            placeholder="Policies"
-            aria-label={`Policy goal for ${agent.full_name}`}
-          />
-          <Button type="submit" variant="secondary" disabled={!dirty}>
-            Save
-          </Button>
-        </form>
+        <>
+          <p className="mt-3 grid grid-cols-[minmax(0,1fr)_80px_auto] gap-2 text-[11.5px] text-muted">
+            <span>Monthly premium goal, $</span>
+            <span>Policies</span>
+            <span className="w-[62px]" />
+          </p>
+          <form
+            className="mt-1 grid grid-cols-[minmax(0,1fr)_80px_auto] gap-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              try {
+                setGoal({
+                  agent_id: agent.id,
+                  month: format(month, 'yyyy-MM-01'),
+                  premium: Number(premium) || 0,
+                  policies: Number(policies) || 0,
+                })
+                toast.success(`Goal saved for ${agent.full_name.split(' ')[0]}`)
+              } catch (err) {
+                toast.error((err as Error).message)
+              }
+            }}
+          >
+            <Input
+              type="number"
+              min={0}
+              step={500}
+              value={premium}
+              onChange={(e) => setPremium(e.target.value)}
+              placeholder="Premium goal"
+              aria-label={`Premium goal for ${agent.full_name}`}
+            />
+            <Input
+              type="number"
+              min={0}
+              value={policies}
+              onChange={(e) => setPolicies(e.target.value)}
+              placeholder="Policies"
+              aria-label={`Policy goal for ${agent.full_name}`}
+            />
+            <Button type="submit" variant="secondary" disabled={!dirty}>
+              Save
+            </Button>
+          </form>
+        </>
       )}
     </Card>
   )
