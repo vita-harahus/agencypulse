@@ -30,7 +30,7 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
       <span
         className={cn(
           'absolute top-1 left-1 size-4 rounded-full shadow transition-transform',
-          on ? 'translate-x-5 bg-on-brand' : 'bg-faint',
+          on ? 'translate-x-5 bg-white' : 'bg-faint',
         )}
       />
     </button>

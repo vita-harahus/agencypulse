@@ -51,7 +51,7 @@ export default function Ask() {
     <div className="mx-auto max-w-[820px]">
       <PageHeader title="Ask the dashboard" description="Plain questions, answered from live numbers." />
       <p className="mb-5 flex items-center gap-2 rounded-xl bg-brand-50 px-3.5 py-2.5 text-[12.5px] text-ink-2">
-        <ShieldCheck className="size-4 shrink-0 text-brand" />
+        <ShieldCheck className="size-4 shrink-0 text-brand-ink" />
         Answers use only what you can see as {ROLE_LABEL[me.role].toLowerCase()}. Another team's numbers stay hidden.
       </p>
 
@@ -65,7 +65,7 @@ export default function Ask() {
             </div>
             <Card className="max-w-[92%] p-4">
               <p className="flex items-start gap-2 text-[14px] leading-snug">
-                <Sparkles className="mt-0.5 size-4 shrink-0 text-brand" />
+                <Sparkles className="mt-0.5 size-4 shrink-0 text-brand-ink" />
                 <Typed text={t.a.text} animate={i === turns.length - 1} />
               </p>
               {t.a.rows && t.a.rows.length > 0 && (
@@ -79,7 +79,10 @@ export default function Ask() {
                 </ul>
               )}
               {t.a.link && (
-                <Link to={t.a.link.to} className="mt-3 inline-block text-[13px] font-medium text-brand hover:underline">
+                <Link
+                  to={t.a.link.to}
+                  className="mt-3 inline-block text-[13px] font-medium text-brand-ink hover:underline"
+                >
                   {t.a.link.label} →
                 </Link>
               )}

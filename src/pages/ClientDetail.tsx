@@ -153,7 +153,7 @@ export default function ClientDetail() {
               <p className="mt-3 text-[12px] text-muted">
                 Came in as a lead:{' '}
                 {history.map((l) => (
-                  <Link key={l.id} to={`/leads/${l.id}`} className="font-medium text-brand hover:underline">
+                  <Link key={l.id} to={`/leads/${l.id}`} className="font-medium text-brand-ink hover:underline">
                     {LINE_LABEL[l.line]}
                   </Link>
                 ))}

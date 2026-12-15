@@ -164,7 +164,7 @@ export default function Renewals() {
                   <li key={p.id}>
                     <Link
                       to={`/clients/${p.client_id}`}
-                      className="flex items-center gap-2 text-[13px] hover:text-brand"
+                      className="flex items-center gap-2 text-[13px] hover:text-brand-ink"
                     >
                       <ShieldAlert className="size-4 shrink-0 text-st-lost" />
                       <span className="min-w-0 flex-1 truncate">{client(p.client_id)?.name}</span>

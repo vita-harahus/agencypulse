@@ -80,14 +80,14 @@ export function Copilot() {
           {hints.map((h) => (
             <div key={h.id} className="rounded-2xl bg-surface-2 p-3.5 ring-1 ring-line">
               <p className="flex items-center gap-2 text-[13px] font-semibold">
-                <h.icon className="size-4 text-brand" /> {h.title}
+                <h.icon className="size-4 text-brand-ink" /> {h.title}
               </p>
               <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{h.text}</p>
               <Link
                 to={h.to}
                 onClick={() => setOpen(false)}
                 tabIndex={open ? 0 : -1}
-                className="mt-2 inline-flex text-[12.5px] font-medium text-brand hover:underline"
+                className="mt-2 inline-flex text-[12.5px] font-medium text-brand-ink hover:underline"
               >
                 {h.cta} →
               </Link>

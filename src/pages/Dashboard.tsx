@@ -197,7 +197,7 @@ export default function Dashboard() {
           value={formatMoney(m.renewalPremium)}
           icon={<CalendarClock className="size-4" />}
           foot={
-            <Link to="/renewals" className="text-[12px] font-medium text-brand hover:underline">
+            <Link to="/renewals" className="text-[12px] font-medium text-brand-ink hover:underline">
               {m.renewals.length} policies to keep →
             </Link>
           }
@@ -253,7 +253,7 @@ export default function Dashboard() {
             title="Open pipeline"
             description="Annual premium by stage"
             action={
-              <Link to="/pipeline" className="text-[12.5px] font-medium text-brand hover:underline">
+              <Link to="/pipeline" className="text-[12.5px] font-medium text-brand-ink hover:underline">
                 Open
               </Link>
             }
@@ -285,7 +285,7 @@ export default function Dashboard() {
               })}
             <div className="mt-2 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-[12.5px]">
               <span className="text-ink-2">Likely to close, weighted by stage</span>
-              <span className="num font-semibold text-brand">{formatCompactMoney(m.pipe.weightedValue)}</span>
+              <span className="num font-semibold text-brand-ink">{formatCompactMoney(m.pipe.weightedValue)}</span>
             </div>
           </div>
         </Card>
@@ -301,7 +301,7 @@ export default function Dashboard() {
               description={`${format(now, 'MMMM')} premium against each agent's goal`}
               action={
                 can.setGoals(me.role) && (
-                  <Link to="/team" className="text-[12.5px] font-medium text-brand hover:underline">
+                  <Link to="/team" className="text-[12.5px] font-medium text-brand-ink hover:underline">
                     Set goals
                   </Link>
                 )

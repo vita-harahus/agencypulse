@@ -77,7 +77,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         className={cn(
           'absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]',
           theme === 'light'
-            ? 'translate-x-full bg-[linear-gradient(135deg,#ff9a5c,#ff5a00)] shadow-[0_0_18px_-2px_rgba(255,90,0,.6)]'
+            ? 'translate-x-full bg-[linear-gradient(135deg,#c84a0c,#a8380b)] shadow-[0_0_18px_-2px_rgba(255,90,0,.6)]'
             : 'bg-[linear-gradient(135deg,#3b1529,#1b1024)] shadow-[inset_0_0_0_1px_rgba(217,133,166,.55),0_0_16px_-4px_rgba(217,133,166,.45)]',
         )}
       />
@@ -167,7 +167,7 @@ function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onSearch: 
       </nav>
       <ThemeToggle className="mx-3 mb-2" />
       <div
-        className="mx-3 mb-3 flex items-center justify-between gap-2 rounded-full px-3 py-1.5 text-[11.5px] text-white/45"
+        className="mx-3 mb-3 flex items-center justify-between gap-2 rounded-full px-3 py-1.5 text-[11.5px] text-white/60"
         title="Made-up people and numbers. Changes stay in this browser."
       >
         <span className="truncate">Demo data</span>

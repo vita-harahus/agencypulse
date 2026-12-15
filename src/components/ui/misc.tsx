@@ -5,7 +5,7 @@ import { cn, initials } from '@/lib/utils'
 const AVATAR_COLORS = [
   'bg-[linear-gradient(135deg,#f4f4f6,#9a9aa3)] text-[#0a0a0b]',
   'bg-[linear-gradient(135deg,#3a3a42,#16161a)] text-[#f4f4f6] ring-1 ring-white/15',
-  'bg-[image:var(--fill)] text-white',
+  'bg-[image:var(--fill)] text-on-brand',
   'bg-[linear-gradient(135deg,#d6d6dc,#6b6b74)] text-[#0a0a0b]',
   'bg-[linear-gradient(135deg,#26262c,#0a0a0b)] text-brand ring-1 ring-white/10',
 ]

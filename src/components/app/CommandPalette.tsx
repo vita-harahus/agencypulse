@@ -144,7 +144,9 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                       i === active ? 'bg-line-2 text-ink ring-1 ring-line' : 'text-ink-2',
                     )}
                   >
-                    <it.icon className={cn('size-4 shrink-0', it.group === 'Ask AI' ? 'text-brand' : 'text-muted')} />
+                    <it.icon
+                      className={cn('size-4 shrink-0', it.group === 'Ask AI' ? 'text-brand-ink' : 'text-muted')}
+                    />
                     <span className="min-w-0 flex-1 truncate">{it.label}</span>
                     {it.hint && <span className="hidden truncate text-[12px] text-faint sm:inline">{it.hint}</span>}
                     {i === active && <CornerDownLeft className="size-3.5 shrink-0 text-faint" />}

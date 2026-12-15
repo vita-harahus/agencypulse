@@ -11,8 +11,8 @@ const buttonVariants = cva(
         primary: 'btn-metal btn-chip',
         secondary: 'btn-soft btn-chip',
         ghost: 'text-ink-2 hover:bg-line-2 hover:text-ink',
-        danger: 'bg-danger text-white hover:brightness-110',
-        ai: 'ai-ring btn-soft [&_svg:first-child]:text-brand',
+        danger: 'bg-danger text-white hover:brightness-110 dark:text-[#1a0808]',
+        ai: 'ai-ring btn-soft [&_svg:first-child]:text-brand-ink',
       },
       size: {
         sm: 'h-8 px-3.5 text-[13px]',

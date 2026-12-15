@@ -138,7 +138,7 @@ export default function Commissions() {
               }}
               className="mt-4 flex w-full flex-col items-center rounded-xl border-2 border-dashed border-line bg-canvas px-4 py-7 text-center transition hover:border-brand hover:bg-brand-50"
             >
-              <UploadCloud className="size-7 text-brand" />
+              <UploadCloud className="size-7 text-brand-ink" />
               <span className="mt-2 text-[13.5px] font-semibold">Drop the statement here</span>
               <span className="text-[12px] text-muted">CSV or Excel, any column names</span>
             </button>
@@ -170,7 +170,7 @@ export default function Commissions() {
           {loaded && (
             <Card className="p-5">
               <p className="flex items-center gap-2 text-[13px] font-semibold">
-                <Sparkles className="size-4 text-brand" /> Columns found in {loaded.fileName}
+                <Sparkles className="size-4 text-brand-ink" /> Columns found in {loaded.fileName}
               </p>
               <p className="mt-0.5 text-[12px] text-muted">Matched by name. Change any that look wrong.</p>
               <div className="mt-3 space-y-2">
@@ -204,7 +204,7 @@ export default function Commissions() {
         <div className="min-w-0 space-y-4">
           {!result ? (
             <Card className="flex flex-col items-center px-6 py-16 text-center">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-ink">
                 <FileSpreadsheet className="size-6" />
               </span>
               <p className="mt-3 text-[15px] font-semibold">Carriers underpay more often than you think</p>

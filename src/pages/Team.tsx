@@ -179,7 +179,7 @@ function AgentGoal({ agent, month, readOnly }: { agent: User; month: Date; readO
               placeholder="Policies"
               aria-label={`Policy goal for ${agent.full_name}`}
             />
-            <Button type="submit" variant="secondary" disabled={!dirty}>
+            <Button type="submit" disabled={!dirty}>
               Save
             </Button>
           </form>

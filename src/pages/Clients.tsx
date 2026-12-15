@@ -107,7 +107,7 @@ export default function Clients() {
                 <span
                   className={cn(
                     'flex size-10 shrink-0 items-center justify-center rounded-xl',
-                    r.c.kind === 'business' ? 'bg-night text-on-night' : 'bg-brand-50 text-brand ring-1 ring-line',
+                    r.c.kind === 'business' ? 'bg-night text-on-night' : 'bg-brand-50 text-brand-ink ring-1 ring-line',
                   )}
                 >
                   {r.c.kind === 'business' ? <Building2 className="size-5" /> : <UserIcon className="size-5" />}

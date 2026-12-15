@@ -64,7 +64,7 @@ export default function LeadDetail() {
           title="Lead not found"
           text="It may belong to another team, or the demo data was reset."
           action={
-            <Link to="/pipeline" className="text-[13px] font-medium text-brand">
+            <Link to="/pipeline" className="text-[13px] font-medium text-brand-ink">
               Back to pipeline
             </Link>
           }
@@ -140,8 +140,8 @@ export default function LeadDetail() {
                 className={cn(
                   'flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border text-[12.5px] font-medium transition',
                   current && s === 'lost' && 'border-st-lost bg-st-lost text-on-night',
-                  current && s !== 'lost' && 'border-brand bg-brand text-on-brand',
-                  done && 'border-brand-100 bg-brand-50 text-brand',
+                  current && s !== 'lost' && 'btn-metal border-transparent font-semibold',
+                  done && 'border-brand-100 bg-brand-50 text-brand-ink',
                   !current && !done && 'border-line bg-surface text-ink-2 enabled:hover:border-faint',
                   'disabled:cursor-default',
                 )}
@@ -158,7 +158,7 @@ export default function LeadDetail() {
         <div className="min-w-0 space-y-4">
           <Card className="overflow-hidden">
             <div className="flex items-center gap-2 border-b border-line-2 bg-[linear-gradient(120deg,var(--brand-50),var(--accent-bg))] px-5 py-3">
-              <Sparkles className="size-4 text-brand" />
+              <Sparkles className="size-4 text-brand-ink" />
               <p className="text-[13px] font-semibold">Lead brief</p>
               <span className="ml-auto text-[11px] text-muted">Built from notes and dates</span>
             </div>
@@ -179,7 +179,7 @@ export default function LeadDetail() {
               )}
               {brief.suggestion && (
                 <p className="text-[13px]">
-                  <span className="font-semibold text-brand">Next best step: </span>
+                  <span className="font-semibold text-brand-ink">Next best step: </span>
                   {brief.suggestion}
                 </p>
               )}
@@ -283,9 +283,7 @@ export default function LeadDetail() {
                     aria-label="Due date"
                     className="min-w-0"
                   />
-                  <Button type="submit" variant="secondary">
-                    Save
-                  </Button>
+                  <Button type="submit">Save</Button>
                 </div>
               </form>
             </Card>
@@ -329,7 +327,7 @@ export default function LeadDetail() {
             {lead.client_id && (
               <Link
                 to={`/clients/${lead.client_id}`}
-                className="mt-4 block rounded-lg bg-brand-50 px-3 py-2 text-[13px] font-medium text-brand"
+                className="mt-4 block rounded-lg bg-brand-50 px-3 py-2 text-[13px] font-medium text-brand-ink"
               >
                 Open client record →
               </Link>

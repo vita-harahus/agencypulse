@@ -108,7 +108,7 @@ export default function Login() {
                           <span className="block truncate text-[13.5px] font-semibold">{u.full_name}</span>
                           <span className="block truncate text-[12px] text-muted">{u.title}</span>
                         </span>
-                        <ArrowRight className="size-4 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-brand" />
+                        <ArrowRight className="size-4 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-brand-ink" />
                       </button>
                     ))}
                 </div>
