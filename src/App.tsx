@@ -16,6 +16,8 @@ const Renewals = lazy(() => import('@/pages/Renewals'))
 const Team = lazy(() => import('@/pages/Team'))
 const Commissions = lazy(() => import('@/pages/Commissions'))
 const Ask = lazy(() => import('@/pages/Ask'))
+const Forecast = lazy(() => import('@/pages/Forecast'))
+const Automations = lazy(() => import('@/pages/Automations'))
 
 function Guard({ allow, children }: { allow?: (r: Role) => boolean; children: ReactNode }) {
   const { user } = useAppData()
@@ -43,6 +45,8 @@ export default function App() {
           <Route path="/clients/:id" element={<ClientDetail />} />
           <Route path="/renewals" element={<Renewals />} />
           <Route path="/ask" element={<Ask />} />
+          <Route path="/forecast" element={<Forecast />} />
+          <Route path="/automations" element={<Automations />} />
           <Route
             path="/team"
             element={

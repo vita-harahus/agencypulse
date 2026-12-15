@@ -9,6 +9,8 @@ const PAGE_PROMPTS: Record<string, string[]> = {
   '/pipeline': ['What follow-ups are overdue?', 'Which lead source converts best?'],
   '/renewals': ['Which renewals are due in the next 30 days?'],
   '/clients': ['Which renewals are due in the next 30 days?'],
+  '/forecast': ['Which renewals are due in the next 30 days?', 'How much premium did we write this month?'],
+  '/automations': ['What follow-ups are overdue?', 'Which open leads are untouched?'],
 }
 
 export function Copilot() {

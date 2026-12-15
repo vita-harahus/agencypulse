@@ -2,6 +2,8 @@ import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   CalendarClock,
+  TrendingUp,
+  Workflow,
   Columns3,
   FileSpreadsheet,
   Gauge,
@@ -35,6 +37,8 @@ const NAV: { to: string; label: string; icon: typeof Gauge; show: (r: Role) => b
   { to: '/pipeline', label: 'Pipeline', icon: Columns3, show: () => true },
   { to: '/clients', label: 'Clients', icon: UsersRound, show: () => true },
   { to: '/renewals', label: 'Renewals', icon: CalendarClock, show: () => true },
+  { to: '/forecast', label: 'Forecast', icon: TrendingUp, show: () => true },
+  { to: '/automations', label: 'Automations', icon: Workflow, show: () => true },
   { to: '/ask', label: 'Ask the dashboard', icon: Sparkles, show: () => true },
   { to: '/team', label: 'Team & goals', icon: Target, show: can.seeTeam },
   { to: '/commissions', label: 'Commissions', icon: FileSpreadsheet, show: can.importStatements },

@@ -22,6 +22,8 @@ const PAGES: Omit<Item, 'group' | 'icon'>[] = [
   { id: 'p-cli', label: 'Clients', to: '/clients' },
   { id: 'p-ren', label: 'Renewals', to: '/renewals' },
   { id: 'p-ask', label: 'Ask the dashboard', to: '/ask' },
+  { id: 'p-fc', label: 'Forecast', to: '/forecast' },
+  { id: 'p-auto', label: 'Automations', to: '/automations' },
 ]
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
