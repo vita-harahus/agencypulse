@@ -40,6 +40,8 @@ old commission rates.
 - **Ask the dashboard:** Plain questions answered from live numbers, never beyond what the person may see
 - **Copilot:** A panel on every page that reads the live numbers and suggests the next few things worth doing
 - **Command palette:** Cmd+K (Ctrl+K) to jump to any page, lead or client, or to ask a question
+- **Forecast:** Twelve months of premium split into renewals kept, pipeline closing and new business, with levers for retention, close rate and sales pace, plus a renewal heatmap by line and month
+- **Automations:** "When this happens, do that" rules (renewal outreach, quiet leads, late follow-ups, big leads, cross-sell) that show what they would touch before you switch them on, with a run history
 
 ## Roles
 

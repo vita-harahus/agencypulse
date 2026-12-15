@@ -231,7 +231,10 @@ export default function Forecast() {
       </div>
 
       <Card className="mt-4 min-w-0">
-        <CardHeader title="Renewal heatmap" description="Premium renewing by line and month. Darker means busier." />
+        <CardHeader
+          title="Renewal heatmap"
+          description="Premium renewing by line and month. Stronger colour means a busier month."
+        />
         <div className="px-5 pb-5">
           <div
             className="grid gap-1"
