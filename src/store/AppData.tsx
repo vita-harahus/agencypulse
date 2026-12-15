@@ -6,7 +6,7 @@ import type { Db, Goal, Lead, LeadNote, Policy, Stage, Statement, User } from '@
 import { uid } from '@/lib/utils'
 import * as ops from './ops'
 
-const DB_KEY = 'agencypulse:db:v1'
+const DB_KEY = 'agencypulse:db:v2'
 const USER_KEY = 'agencypulse:user'
 
 function loadDb(): Db {
