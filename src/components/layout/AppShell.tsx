@@ -78,7 +78,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           'absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]',
           theme === 'light'
             ? 'translate-x-full bg-[linear-gradient(135deg,#ff9a5c,#ff5a00)] shadow-[0_0_18px_-2px_rgba(255,90,0,.6)]'
-            : 'bg-[linear-gradient(180deg,#fff,#b9b9c2)] shadow-[0_0_18px_-4px_rgba(255,255,255,.6)]',
+            : 'bg-[linear-gradient(120deg,#ff5a92,#d7266f_45%,#7c3aed)] shadow-[0_0_18px_-2px_rgba(215,38,111,.65)]',
         )}
       />
       {(
@@ -94,7 +94,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           onClick={() => setTheme(id)}
           className={cn(
             'relative z-10 inline-flex h-7 items-center justify-center gap-1.5 rounded-full text-[12px] font-medium transition-colors',
-            theme === id ? (id === 'dark' ? 'text-[#0a0a0b]' : 'text-white') : 'text-white/55 hover:text-white',
+            theme === id ? 'text-white' : 'text-white/55 hover:text-white',
           )}
         >
           <Icon className="size-3.5" /> {label}
@@ -115,23 +115,23 @@ function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onSearch: 
   const team = scoped.teams.find((t) => t.id === me.team_id)
 
   return (
-    <div className="flex h-full flex-col text-white/80">
+    <div className="flex min-h-full flex-col text-white/80 [&>*]:shrink-0">
       <div className="flex h-16 items-center px-5">
         <Logo light />
       </div>
       <button
         onClick={onSearch}
-        className="mx-3 mb-3 flex h-9 items-center gap-2 rounded-full bg-white/[0.05] px-3 text-[13px] text-white/50 ring-1 ring-white/10 transition hover:text-white/80 hover:ring-white/25"
+        className="mx-3 mb-3 flex h-10 items-center gap-2.5 rounded-full bg-white/[0.05] pl-3.5 pr-2 text-[13px] text-white/55 ring-1 ring-white/10 transition hover:bg-white/[0.08] hover:text-white/85 hover:ring-white/25"
       >
-        <Search className="size-4" />
-        <span className="flex-1 text-left">Search or ask</span>
-        <kbd className="rounded-md bg-white/10 px-1.5 font-sans text-[11px]">⌘K</kbd>
+        <Search className="size-4 shrink-0" />
+        <span className="min-w-0 flex-1 truncate text-left">Search or ask</span>
+        <kbd className="rounded-full bg-white/10 px-2 py-0.5 font-sans text-[11px] text-white/70">⌘K</kbd>
       </button>
-      <div className="mx-3 mb-4 rounded-2xl bg-white/[0.04] px-3 py-2.5 ring-1 ring-white/10">
+      <div className="mx-3 mb-3 rounded-2xl bg-white/[0.04] px-3 py-2.5 ring-1 ring-white/10">
         <p className="truncate text-[13px] font-semibold text-white">{db.agency.name}</p>
         <p className="truncate text-[11.5px] text-white/55">{team ? team.name : `${db.agency.city} · whole agency`}</p>
       </div>
-      <nav className="flex-1 space-y-0.5 px-3">
+      <nav className="flex-1 space-y-0.5 px-3 pb-3">
         {NAV.filter((n) => n.show(me.role)).map((n) => (
           <NavLink
             key={n.to}
@@ -140,7 +140,7 @@ function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onSearch: 
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'flex h-10 items-center gap-2.5 rounded-full px-3 text-[13.5px] font-medium transition-all duration-300',
+                'flex h-9 items-center gap-2.5 rounded-full px-3 text-[13.5px] font-medium transition-all duration-300',
                 isActive ? 'btn-metal' : 'hover:bg-white/[0.07] hover:text-white',
               )
             }
@@ -165,18 +165,20 @@ function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onSearch: 
           </NavLink>
         ))}
       </nav>
-      <ThemeToggle className="mx-3 mb-3" />
-      <div className="mx-3 mb-3 rounded-2xl border border-dashed border-white/15 p-3 text-[12px] text-white/55">
-        <p className="font-medium text-white/80">Demo agency</p>
-        <p className="mt-0.5">Made-up people and numbers. Changes stay in this browser.</p>
+      <ThemeToggle className="mx-3 mb-2" />
+      <div
+        className="mx-3 mb-3 flex items-center justify-between gap-2 rounded-full px-3 py-1.5 text-[11.5px] text-white/45"
+        title="Made-up people and numbers. Changes stay in this browser."
+      >
+        <span className="truncate">Demo data</span>
         <button
-          className="mt-2 inline-flex items-center gap-1 font-medium text-white hover:underline"
+          className="inline-flex shrink-0 items-center gap-1 font-medium text-white/80 hover:text-white"
           onClick={() => {
             resetDemo()
             toast.success('Demo data restored')
           }}
         >
-          <RotateCcw className="size-3" /> Reset demo
+          <RotateCcw className="size-3" /> Reset
         </button>
       </div>
       <div className="flex items-center gap-2.5 border-t border-white/10 px-4 py-3">
@@ -224,8 +226,8 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-screen lg:pl-[264px]">
-      <aside className="fixed inset-y-0 left-0 hidden w-[264px] border-r border-white/[0.06] bg-side lg:block">
+    <div className="min-h-screen lg:pl-[236px] xl:pl-[264px]">
+      <aside className="scrollbar-thin fixed inset-y-0 left-0 hidden w-[236px] xl:w-[264px] overflow-y-auto overscroll-contain border-r border-white/[0.06] bg-side lg:block">
         <Sidebar onSearch={search} />
       </aside>
 
@@ -258,7 +260,7 @@ export function AppShell() {
         </div>
       )}
 
-      <main className="stagger mx-auto max-w-[1400px] px-4 pb-24 pt-6 sm:px-6 lg:px-10 lg:pt-10">
+      <main className="stagger mx-auto max-w-[1400px] px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-10 xl:px-10">
         <Suspense fallback={<div className="py-10 text-[13px] text-muted">Loading…</div>}>
           <Outlet />
         </Suspense>

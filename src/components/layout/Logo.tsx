@@ -1,46 +1,17 @@
-import { useId } from 'react'
-
-// A shield (insurance) with a heartbeat line running through it (the pulse of the agency).
+// A rising "A": two strokes meet at a peak, with a single point where the crossbar would be.
+// It reads as an agency mark and as growth. The tile takes the theme's accent gradient.
 export function LogoMark({ size = 30 }: { size?: number }) {
-  const id = useId().replace(/:/g, '')
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0">
-      <defs>
-        <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="55%" stopColor="#c9c9d1" />
-          <stop offset="100%" stopColor="#7a7a84" />
-        </linearGradient>
-        <linearGradient id={`o${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ff9a5c" />
-          <stop offset="100%" stopColor="#ff5a00" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M16 2.5 27 6.6v8.2c0 7-4.6 12.3-11 14.7C9.6 27.1 5 21.8 5 14.8V6.6L16 2.5Z"
-        fill="#0b0b0d"
-        stroke={`url(#s${id})`}
-        strokeWidth="1.4"
-      />
-      <path
-        d="M8.5 16.5h3.6l2-4.6 3.4 8.6 2.4-6 1.3 2h2.5"
-        stroke="rgb(255 255 255 / 0.18)"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        className="trace"
-        d="M8.5 16.5h3.6l2-4.6 3.4 8.6 2.4-6 1.3 2h2.5"
-        stroke={`url(#s${id})`}
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="23.7" cy="16.5" r="1.7" fill={`url(#o${id})`} />
-    </svg>
+    <span
+      aria-hidden
+      className="relative inline-flex shrink-0 items-center justify-center rounded-[9px] bg-[image:var(--metal-soft)] shadow-[inset_0_1px_0_rgb(255_255_255/0.45),inset_0_0_0_1px_rgb(255_255_255/0.14),0_6px_18px_-8px_var(--glow-strong)]"
+      style={{ width: size, height: size }}
+    >
+      <svg width={size * 0.7} height={size * 0.7} viewBox="0 0 24 24" fill="none">
+        <path d="M5 19.5 12 5.5l7 14" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="14.6" r="2" fill="#fff" />
+      </svg>
+    </span>
   )
 }
 

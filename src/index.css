@@ -8,7 +8,7 @@
 /*
   Two themes share one set of names. Components only use the names,
   so switching data-theme on <html> restyles the whole app.
-  Dark: black with silver. Light: white with orange.
+  Dark: black with silver, raspberry and purple accents. Light: white with orange.
 */
 :root,
 [data-theme='dark'] {
@@ -23,25 +23,30 @@
   --surface: #0c0c0e;
   --surface-2: #131316;
 
-  --brand: #e4e4e9;
-  --brand-600: #ffffff;
-  --brand-50: rgb(255 255 255 / 0.05);
-  --brand-100: rgb(255 255 255 / 0.14);
-  --on-brand: #0a0a0b;
+  --brand: #f0457f;
+  --brand-600: #ff6b9a;
+  --brand-50: rgb(240 69 127 / 0.08);
+  --brand-100: rgb(240 69 127 / 0.22);
+  --on-brand: #ffffff;
   --night: #f4f4f6;
   --on-night: #0a0a0b;
-  --accent: #d6d6dc;
-  --accent-bg: rgb(255 255 255 / 0.07);
+  --accent: #b98cff;
+  --accent-bg: rgb(168 85 247 / 0.12);
 
+  /* Black and silver stay the base; raspberry to purple is the accent that carries contrast. */
   --metal: linear-gradient(180deg, #ffffff 0%, #dcdce2 42%, #8a8a93 100%);
-  --metal-soft: linear-gradient(135deg, #f7f7f9 0%, #b9b9c2 48%, #f1f1f4 70%, #8d8d96 100%);
-  --edge: linear-gradient(160deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.04) 40%, rgb(255 255 255 / 0.12));
-  --glow: rgb(255 255 255 / 0.1);
-  --spot: rgb(255 255 255 / 0.07);
-  --chart-1: #f4f4f6;
-  --chart-2: #bdbdc6;
-  --chart-3: #8a8a94;
-  --chart-4: #5d5d66;
+  --metal-soft: linear-gradient(120deg, #ff5a92 0%, #d7266f 38%, #9b2fd0 76%, #6d28d9 100%);
+  --edge: linear-gradient(160deg, rgb(240 69 127 / 0.38), rgb(255 255 255 / 0.04) 40%, rgb(155 47 208 / 0.28));
+  --glow: rgb(215 38 111 / 0.24);
+  --glow-strong: rgb(215 38 111 / 0.55);
+  --spot: rgb(155 47 208 / 0.13);
+  --soft-top: rgb(255 255 255 / 0.075);
+  --soft-bottom: rgb(255 255 255 / 0.02);
+  --soft-hi: rgb(255 255 255 / 0.09);
+  --chart-1: #f0457f;
+  --chart-2: #a855f7;
+  --chart-3: #e4e4e9;
+  --chart-4: #6d6d78;
   --chart-5: #3c3c44;
   --chart-grid: rgb(255 255 255 / 0.06);
 
@@ -90,7 +95,11 @@
   --metal-soft: linear-gradient(135deg, #ff7a2e 0%, #ff5a00 55%, #e04400 100%);
   --edge: linear-gradient(160deg, rgb(255 90 0 / 0.35), rgb(10 10 10 / 0.06) 40%, rgb(10 10 10 / 0.08));
   --glow: rgb(255 90 0 / 0.22);
+  --glow-strong: rgb(255 90 0 / 0.45);
   --spot: rgb(255 90 0 / 0.07);
+  --soft-top: #ffffff;
+  --soft-bottom: #f6f6f7;
+  --soft-hi: #ffffff;
   --chart-1: #ff5a00;
   --chart-2: #0a0a0a;
   --chart-3: #ff9a5c;
@@ -274,21 +283,58 @@
   .sheen:hover::after {
     transform: translateX(120%);
   }
+  /* Primary pill: gradient fill, a lit top edge, a darker bottom edge and a coloured glow that grows on hover. */
   .btn-metal {
     background: var(--metal-soft);
     color: var(--on-brand);
     box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.25) inset,
-      0 8px 28px -8px var(--glow),
-      0 0 24px -6px var(--glow);
-  }
-  [data-theme='dark'] .btn-metal {
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.6) inset,
-      0 10px 30px -10px rgb(255 255 255 / 0.35);
+      inset 0 1px 0 rgb(255 255 255 / 0.42),
+      inset 0 -1px 0 rgb(0 0 0 / 0.2),
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.18),
+      0 10px 26px -12px var(--glow-strong);
   }
   .btn-metal:hover {
-    filter: brightness(1.06);
+    filter: brightness(1.07) saturate(1.06);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -1px 0 rgb(0 0 0 / 0.2),
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      0 1px 2px rgb(0 0 0 / 0.18),
+      0 14px 34px -10px var(--glow-strong);
+  }
+  button.btn-metal:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Secondary pill: quiet glass with a lit top edge; the ring takes the accent on hover. */
+  .btn-soft {
+    background: linear-gradient(180deg, var(--soft-top), var(--soft-bottom));
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 var(--soft-hi),
+      inset 0 0 0 1px var(--line),
+      0 1px 2px rgb(0 0 0 / 0.06);
+    backdrop-filter: blur(8px);
+  }
+  .btn-soft:hover {
+    box-shadow:
+      inset 0 1px 0 var(--soft-hi),
+      inset 0 0 0 1px color-mix(in oklab, var(--brand) 50%, transparent),
+      0 8px 22px -14px var(--glow-strong);
+  }
+
+  /* A trailing icon sits in its own small round chip, so the action reads at a glance. */
+  .btn-chip > svg:last-child:not(:first-child) {
+    box-sizing: content-box;
+    padding: 3px;
+    margin-right: -6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+  }
+  .btn-soft.btn-chip > svg:last-child:not(:first-child) {
+    background: color-mix(in oklab, var(--brand) 16%, transparent);
+    color: var(--brand);
   }
 
   /* Moving gradient ring for AI elements. */
@@ -306,7 +352,7 @@
       from var(--a, 0deg),
       var(--brand),
       transparent 30%,
-      var(--brand) 55%,
+      var(--accent) 55%,
       transparent 80%,
       var(--brand)
     );
@@ -322,20 +368,6 @@
     to {
       --a: 360deg;
     }
-  }
-
-  /* Pulse line in the logo. */
-  @keyframes trace {
-    from {
-      stroke-dashoffset: 60;
-    }
-    to {
-      stroke-dashoffset: -60;
-    }
-  }
-  .trace {
-    stroke-dasharray: 34 26;
-    animation: trace 3.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
   }
 
   /* Page content rises in, one block after another. */
@@ -373,7 +405,7 @@
     }
   }
   .orb {
-    background: conic-gradient(from 200deg, #ffffff, #8a8a93, #f4f4f6, #55555c, #ffffff);
+    background: conic-gradient(from 200deg, #ff5a92, #6d28d9, #f4f4f6, #d7266f, #ff5a92);
     animation: orb 3s ease-in-out infinite;
   }
   [data-theme='light'] .orb {
